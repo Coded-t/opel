@@ -9,19 +9,19 @@ function App() {
     const [theme, setTheme] = useState('light')
     const [view, setView] = useState('models')
     const [data, setData] = useState([
-        { name: 'Astra', url: '/api/models', image: 'https://img.7zap.com/images/oem/models/astra.webp' },
-        { name: 'Insignia', url: '/api/models', image: 'https://img.7zap.com/images/oem/models/insignia.webp' },
-        { name: 'Corsa', url: '/api/models', image: 'https://img.7zap.com/images/oem/models/corsa.webp' },
-        { name: 'Mokka', url: '/api/models', image: 'https://img.7zap.com/images/oem/models/mokka.webp' },
-        { name: 'Zafira', url: '/api/models', image: 'https://img.7zap.com/images/oem/models/zafira.webp' },
-        { name: 'Grandland', url: '/api/models', image: 'https://img.7zap.com/images/oem/models/grandland.webp' }
+        { name: 'Astra', url: 'https://opelback.onrender.com/api/models', image: 'https://img.7zap.com/images/oem/models/astra.webp' },
+        { name: 'Insignia', url: 'https://opelback.onrender.com/api/models', image: 'https://img.7zap.com/images/oem/models/insignia.webp' },
+        { name: 'Corsa', url: 'https://opelback.onrender.com/api/models', image: 'https://img.7zap.com/images/oem/models/corsa.webp' },
+        { name: 'Mokka', url: 'https://opelback.onrender.com/api/models', image: 'https://img.7zap.com/images/oem/models/mokka.webp' },
+        { name: 'Zafira', url: 'https://opelback.onrender.com/api/models', image: 'https://img.7zap.com/images/oem/models/zafira.webp' },
+        { name: 'Grandland', url: 'https://opelback.onrender.com/api/models', image: 'https://img.7zap.com/images/oem/models/grandland.webp' }
     ])
     const [loading, setLoading] = useState(false)
     const [search, setSearch] = useState('')
     const [vin, setVin] = useState('')
     const [vinError, setVinError] = useState('')
     const [selectedModel, setSelectedModel] = useState(null)
-    const [history, setHistory] = useState([{ name: 'Catalog', view: 'models', url: '/api/models' }])
+    const [history, setHistory] = useState([{ name: 'Catalog', view: 'models', url: 'https://opelback.onrender.com/api/models' }])
 
     useEffect(() => {
         // Handle theme class on body
@@ -35,13 +35,13 @@ function App() {
     }, [theme])
 
     useEffect(() => {
-        fetchData('/api/models', 'models')
+        fetchData('https://opelback.onrender.com/api/models', 'models')
     }, [])
 
     const fetchData = async (url, viewType) => {
         setLoading(true)
         try {
-            const apiUrl = url.startsWith('/') ? url : (viewType === 'categories' ? `/api/catalog?url=${encodeURIComponent(url)}` : `/api/parts?url=${encodeURIComponent(url)}`)
+            const apiUrl = url.startsWith('/') ? `https://opelback.onrender.com${url}` : (viewType === 'categories' ? `https://opelback.onrender.com/api/catalog?url=${encodeURIComponent(url)}` : `https://opelback.onrender.com/api/parts?url=${encodeURIComponent(url)}`)
             const response = await axios.get(apiUrl)
             setData(response.data)
             setView(viewType)
@@ -62,7 +62,7 @@ function App() {
         setVinError('')
         setLoading(true)
         try {
-            const response = await axios.post('/api/vin-lookup', { vin })
+            const response = await axios.post('https://opelback.onrender.com/api/vin-lookup', { vin })
             if (response.data.found) {
                 const item = { name: response.data.name, url: response.data.url }
                 const newHistory = [...history, { name: 'VIN Search Result', url: response.data.url, view: 'categories' }]
@@ -233,7 +233,7 @@ function App() {
                     />
                 )}
 
-              
+
             </main>
 
             <footer className={`border-t py-16 px-8 mt-20 transition-colors ${isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-100'}`}>
